@@ -1,0 +1,14 @@
+/bin/
+*/bin/
+*/target/
+*.settings/
+*.classpath
+*.project
+*.factorypath
+*.iml
+*.idea
+*.vscode
+*.DS_Store
+*.log
+*.log.*
+*.log.*.*
