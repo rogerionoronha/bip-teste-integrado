@@ -15,7 +15,6 @@ public class BeneficioEjbService {
     @PersistenceContext(unitName = "beneficio-pu")
     private EntityManager em;
 
-    @TransactionAttribute(TransactionAttributeType.REQUIRED)
     public void transfer(Long fromId, Long toId, BigDecimal amount) {
         // Validações de entrada
         if (fromId == null || toId == null || amount == null) {
