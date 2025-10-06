@@ -1,0 +1,113 @@
+<div class="transfer-container">
+  <div class="transfer-header">
+    <h2>Transferir Valor</h2>
+    <button mat-icon-button (click)="onCancel()" [disabled]="loading">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <form [formGroup]="transferForm" (ngSubmit)="onSubmit()" class="transfer-form">
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Benefício Origem</mat-label>
+        <mat-select formControlName="fromId">
+          <mat-option *ngFor="let beneficio of getActiveBeneficios()" [value]="beneficio.id">
+            {{ beneficio.nome }} - {{ formatCurrency(beneficio.valor) }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="getFieldError('fromId')">{{ getFieldError('fromId') }}</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Benefício Destino</mat-label>
+        <mat-select formControlName="toId">
+          <mat-option *ngFor="let beneficio of getActiveBeneficios()" [value]="beneficio.id">
+            {{ beneficio.nome }} - {{ formatCurrency(beneficio.valor) }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="getFieldError('toId')">{{ getFieldError('toId') }}</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Valor a Transferir</mat-label>
+        <input 
+          matInput 
+          type="number" 
+          formControlName="amount" 
+          placeholder="0.00"
+          step="0.01"
+          [min]="0.01"
+          [max]="getMaxAmount()">
+        <span matPrefix>R$&nbsp;</span>
+        <mat-hint *ngIf="getMaxAmount() > 0">
+          Saldo disponível: {{ formatCurrency(getMaxAmount()) }}
+        </mat-hint>
+        <mat-error *ngIf="getFieldError('amount')">{{ getFieldError('amount') }}</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-actions">
+      <button 
+        type="button" 
+        mat-button 
+        (click)="onCancel()"
+        [disabled]="loading">
+        Cancelar
+      </button>
+      <button 
+        type="submit" 
+        mat-raised-button 
+        color="primary"
+        [disabled]="transferForm.invalid || loading">
+        <mat-icon *ngIf="loading">hourglass_empty</mat-icon>
+        <mat-icon *ngIf="!loading">swap_horiz</mat-icon>
+        {{ loading ? 'Transferindo...' : 'Transferir' }}
+      </button>
+    </div>
+  </form>
+
+  <div *ngIf="transferForm.valid && transferForm.value.fromId && transferForm.value.toId && transferForm.value.amount > 0" class="preview">
+    <h4>Resumo da Transferência:</h4>
+    <div class="preview-card">
+      <div class="transfer-info">
+        <div class="from-info">
+          <mat-icon>arrow_back</mat-icon>
+          <div>
+            <span class="label">De:</span>
+            <span class="beneficio-name">{{ getBeneficioById(transferForm.value.fromId)?.nome }}</span>
+            <span class="beneficio-value">{{ formatCurrency(getBeneficioById(transferForm.value.fromId)?.valor || 0) }}</span>
+          </div>
+        </div>
+        
+        <div class="transfer-arrow">
+          <mat-icon>arrow_forward</mat-icon>
+          <span class="amount">{{ formatCurrency(transferForm.value.amount) }}</span>
+        </div>
+        
+        <div class="to-info">
+          <div>
+            <span class="label">Para:</span>
+            <span class="beneficio-name">{{ getBeneficioById(transferForm.value.toId)?.nome }}</span>
+            <span class="beneficio-value">{{ formatCurrency(getBeneficioById(transferForm.value.toId)?.valor || 0) }}</span>
+          </div>
+          <mat-icon>arrow_forward</mat-icon>
+        </div>
+      </div>
+      
+      <div class="result-info">
+        <div class="result-item">
+          <span class="label">Saldo após transferência:</span>
+          <span class="value">{{ formatCurrency((getBeneficioById(transferForm.value.fromId)?.valor || 0) - transferForm.value.amount) }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Novo saldo destino:</span>
+          <span class="value">{{ formatCurrency((getBeneficioById(transferForm.value.toId)?.valor || 0) + transferForm.value.amount) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
