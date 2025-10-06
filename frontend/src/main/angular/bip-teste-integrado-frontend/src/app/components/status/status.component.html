@@ -1,0 +1,38 @@
+<div class="status-container">
+  <h3>Status do Sistema</h3>
+  
+  <div class="status-card" [ngClass]="getStatusClass()">
+    <div class="status-header">
+      <mat-icon class="status-icon">{{ getStatusIcon() }}</mat-icon>
+      <span class="status-title">{{ status?.component || 'Sistema' }}</span>
+    </div>
+    
+    <div class="status-body">
+      <div class="status-indicator">
+        <span class="status-label">Status:</span>
+        <span class="status-value">{{ status?.status || 'Verificando...' }}</span>
+      </div>
+      
+      <div class="status-message">
+        <span class="status-label">Mensagem:</span>
+        <span class="status-text">{{ status?.message || 'Verificando conectividade...' }}</span>
+      </div>
+    </div>
+    
+    <div class="status-actions">
+      <button 
+        mat-raised-button 
+        color="primary" 
+        (click)="checkStatus()"
+        [disabled]="loading">
+        <mat-icon>refresh</mat-icon>
+        {{ loading ? 'Verificando...' : 'Verificar Status' }}
+      </button>
+    </div>
+  </div>
+  
+  <div *ngIf="error" class="error-message">
+    <mat-icon>error</mat-icon>
+    <span>{{ error }}</span>
+  </div>
+</div>
