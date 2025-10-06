@@ -8,6 +8,7 @@ import jakarta.persistence.LockModeType;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.OptimisticLockException;
 import java.math.BigDecimal;
+import java.util.List;
 
 @Stateless
 public class BeneficioEjbService {
@@ -98,5 +99,11 @@ public class BeneficioEjbService {
         em.persist(beneficio);
         em.flush();
         return beneficio;
+    }
+
+    @TransactionAttribute(TransactionAttributeType.REQUIRED)
+    public List<Beneficio> findAll() {
+        return em.createQuery("SELECT b FROM Beneficio b WHERE b.ativo = true", Beneficio.class)
+                .getResultList();
     }
 }
