@@ -12,8 +12,71 @@
     <artifactId>frontend</artifactId>
     <packaging>war</packaging>
     
+    <properties>
+        <node.version>18.17.0</node.version>
+        <npm.version>9.6.7</npm.version>
+        <frontend.maven.plugin.version>1.15.1</frontend.maven.plugin.version>
+        <angular.cli.version>16.2.0</angular.cli.version>
+    </properties>
+    
     <build>
         <plugins>
+            <!-- Frontend Maven Plugin para Angular -->
+            <plugin>
+                <groupId>com.github.eirslett</groupId>
+                <artifactId>frontend-maven-plugin</artifactId>
+                <version>${frontend.maven.plugin.version}</version>
+                <configuration>
+                    <workingDirectory>src/main/angular</workingDirectory>
+                </configuration>
+                <executions>
+                    <!-- Instalar Node.js e npm -->
+                    <execution>
+                        <id>install node and npm</id>
+                        <goals>
+                            <goal>install-node-and-npm</goal>
+                        </goals>
+                        <configuration>
+                            <nodeVersion>${node.version}</nodeVersion>
+                            <npmVersion>${npm.version}</npmVersion>
+                        </configuration>
+                    </execution>
+                    
+                    <!-- Instalar dependências npm -->
+                    <execution>
+                        <id>npm install</id>
+                        <goals>
+                            <goal>npm</goal>
+                        </goals>
+                        <configuration>
+                            <arguments>install</arguments>
+                        </configuration>
+                    </execution>
+                    
+                    <!-- Build do Angular -->
+                    <execution>
+                        <id>angular build</id>
+                        <goals>
+                            <goal>npm</goal>
+                        </goals>
+                        <configuration>
+                            <arguments>run build</arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            
+            <!-- Maven WAR Plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.2.3</version>
+                <configuration>
+                    <warSourceDirectory>src/main/angular/dist/bip-teste-integrado-frontend</warSourceDirectory>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+            
             <!-- Desabilitar o Spring Boot plugin no módulo frontend -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
