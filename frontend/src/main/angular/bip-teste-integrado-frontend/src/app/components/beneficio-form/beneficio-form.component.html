@@ -1,0 +1,90 @@
+<div class="beneficio-form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Editar Benefício' : 'Novo Benefício' }}</h2>
+    <button mat-icon-button (click)="onCancel()" [disabled]="loading">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <form [formGroup]="beneficioForm" (ngSubmit)="onSubmit()" class="beneficio-form">
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nome do Benefício</mat-label>
+        <input matInput formControlName="nome" placeholder="Ex: Salário, Aluguel, etc.">
+        <mat-error *ngIf="getFieldError('nome')">{{ getFieldError('nome') }}</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Descrição</mat-label>
+        <textarea 
+          matInput 
+          formControlName="descricao" 
+          placeholder="Descrição detalhada do benefício"
+          rows="3">
+        </textarea>
+        <mat-error *ngIf="getFieldError('descricao')">{{ getFieldError('descricao') }}</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Valor</mat-label>
+        <input 
+          matInput 
+          type="number" 
+          formControlName="valor" 
+          placeholder="0.00"
+          step="0.01"
+          min="0.01">
+        <span matPrefix>R$&nbsp;</span>
+        <mat-error *ngIf="getFieldError('valor')">{{ getFieldError('valor') }}</mat-error>
+      </mat-form-field>
+
+      <div class="form-field half-width">
+        <mat-checkbox formControlName="ativo" class="status-checkbox">
+          Benefício Ativo
+        </mat-checkbox>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button 
+        type="button" 
+        mat-button 
+        (click)="onCancel()"
+        [disabled]="loading">
+        Cancelar
+      </button>
+      <button 
+        type="submit" 
+        mat-raised-button 
+        color="primary"
+        [disabled]="beneficioForm.invalid || loading">
+        <mat-icon *ngIf="loading">hourglass_empty</mat-icon>
+        <mat-icon *ngIf="!loading">{{ isEditMode ? 'save' : 'add' }}</mat-icon>
+        {{ loading ? 'Salvando...' : (isEditMode ? 'Atualizar' : 'Criar') }}
+      </button>
+    </div>
+  </form>
+
+  <div *ngIf="beneficioForm.valid && beneficioForm.value.valor > 0" class="preview">
+    <h4>Pré-visualização:</h4>
+    <div class="preview-card">
+      <div class="preview-header">
+        <h3>{{ beneficioForm.value.nome || 'Nome do benefício' }}</h3>
+        <span class="status-badge" [ngClass]="beneficioForm.value.ativo ? 'status-ativo' : 'status-inativo'">
+          {{ beneficioForm.value.ativo ? 'Ativo' : 'Inativo' }}
+        </span>
+      </div>
+      <div class="preview-body">
+        <p *ngIf="beneficioForm.value.descricao">{{ beneficioForm.value.descricao }}</p>
+        <div class="valor">
+          <span class="label">Valor:</span>
+          <span class="amount">{{ formatCurrency(beneficioForm.value.valor) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
