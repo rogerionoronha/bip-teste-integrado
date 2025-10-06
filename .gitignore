@@ -12,3 +12,5 @@
 *.log
 *.log.*
 *.log.*.*
+*/node_modules/
+/frontend/src/main/angular/node_modules/
