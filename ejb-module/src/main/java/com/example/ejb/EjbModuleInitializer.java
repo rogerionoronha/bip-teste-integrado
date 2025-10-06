@@ -253,11 +253,20 @@ public class EjbModuleInitializer {
             // Demonstrar uso
             demonstrateUsage();
             
-            // Aguardar input do usuário (se disponível)
-            System.out.println("\n⏸️  Pressione Enter para finalizar...");
-            try (Scanner scanner = new Scanner(System.in)) {
-                if (scanner.hasNextLine()) {
-                    scanner.nextLine();
+            // Executar como serviço - aguardar requisições
+            System.out.println("\n🔄 SERVIÇO EJB INICIADO");
+            System.out.println("   Componente: bip-teste-integrado-ejb-module");
+            System.out.println("   Status: Aguardando requisições de outros componentes...");
+            System.out.println("   Para finalizar: Pressione CTRL+C");
+            System.out.println("");
+            
+            // Loop infinito para manter o serviço rodando
+            while (true) {
+                try {
+                    Thread.sleep(1000); // Aguardar 1 segundo
+                } catch (InterruptedException e) {
+                    System.out.println("\n🛑 Serviço interrompido pelo usuário");
+                    break;
                 }
             }
             
