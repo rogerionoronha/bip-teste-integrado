@@ -27,6 +27,7 @@ O Backend Module é uma aplicação Spring Boot que fornece APIs REST para geren
 - ✅ **Transferências** entre benefícios com controle de saldo
 - ✅ **Soft Delete** para benefícios
 - ✅ **Status do módulo EJB** em tempo real
+- ✅ **Documentação Swagger/OpenAPI** automática
 
 ## 🔧 Pré-requisitos
 
@@ -226,6 +227,29 @@ Script para testar todas as APIs da aplicação.
 ... (24 testes completos)
 ```
 
+## 📚 Documentação Swagger/OpenAPI
+
+A aplicação inclui documentação automática das APIs usando Swagger/OpenAPI 3.
+
+### Acessar a Documentação:
+- **Swagger UI**: http://localhost:8080/swagger-ui/index.html
+- **OpenAPI JSON**: http://localhost:8080/api-docs
+
+### Características da Documentação:
+- ✅ **Interface interativa** para testar APIs
+- ✅ **Exemplos de requisições** e respostas
+- ✅ **Validações de parâmetros** em tempo real
+- ✅ **Códigos de status** detalhados
+- ✅ **Modelos de dados** completos
+- ✅ **Filtros e busca** por operações
+
+### Como Usar:
+1. Execute a aplicação: `./run-backend-module.sh`
+2. Acesse: http://localhost:8080/swagger-ui/index.html
+3. Explore as APIs disponíveis na seção "Benefícios"
+4. Teste as operações diretamente na interface
+5. Use o botão "Try it out" para testar cada endpoint
+
 ## 🌐 APIs Disponíveis
 
 ### Base URL
@@ -408,6 +432,7 @@ mvn test -Dtest=BackendEjbIntegrationTest
 - **Spring Data JPA** - Persistência de dados
 - **Hibernate** - ORM
 - **H2 Database** - Banco em memória
+- **SpringDoc OpenAPI** - Documentação Swagger
 - **Maven** - Gerenciamento de dependências
 - **JUnit 5** - Testes unitários
 - **Mockito** - Mocks para testes
