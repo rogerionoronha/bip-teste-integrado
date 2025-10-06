@@ -10,7 +10,11 @@
     </parent>
     
     <artifactId>backend-module</artifactId>
-    <packaging>war</packaging>
+    <packaging>jar</packaging>
+    
+    <build>
+        <finalName>bip-teste-integrado-backend-module</finalName>
+    </build>
     
     <dependencies>
         <!-- Dependência do módulo EJB -->
@@ -18,6 +22,46 @@
             <groupId>com.example</groupId>
             <artifactId>ejb-module</artifactId>
             <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+        
+        <!-- Jakarta EJB Client API -->
+        <dependency>
+            <groupId>jakarta.ejb</groupId>
+            <artifactId>jakarta.ejb-api</artifactId>
+            <version>4.0.1</version>
+        </dependency>
+        
+        <!-- Jakarta Persistence API -->
+        <dependency>
+            <groupId>jakarta.persistence</groupId>
+            <artifactId>jakarta.persistence-api</artifactId>
+            <version>3.1.0</version>
+        </dependency>
+        
+        <!-- H2 Database -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        
+        <!-- Test Dependencies -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+        
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 </project>
