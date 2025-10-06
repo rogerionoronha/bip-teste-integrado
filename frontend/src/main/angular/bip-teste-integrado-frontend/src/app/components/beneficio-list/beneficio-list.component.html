@@ -1,0 +1,68 @@
+<div class="beneficio-list-container">
+  <div class="header">
+    <h2>Lista de Benefícios</h2>
+    <button mat-raised-button color="primary" (click)="loadBeneficios()" [disabled]="loading">
+      <mat-icon>refresh</mat-icon>
+      {{ loading ? 'Carregando...' : 'Atualizar' }}
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <mat-spinner></mat-spinner>
+    <p>Carregando benefícios...</p>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    <mat-icon>error</mat-icon>
+    <span>{{ error }}</span>
+    <button mat-button (click)="loadBeneficios()">Tentar Novamente</button>
+  </div>
+
+  <div *ngIf="!loading && !error" class="content">
+    <div *ngIf="beneficios.length === 0" class="empty-state">
+      <mat-icon>inbox</mat-icon>
+      <h3>Nenhum benefício encontrado</h3>
+      <p>Clique em "Novo Benefício" para criar o primeiro benefício.</p>
+    </div>
+
+    <div *ngIf="beneficios.length > 0" class="beneficios-grid">
+      <div 
+        *ngFor="let beneficio of beneficios" 
+        class="beneficio-card"
+        [class.selected]="selectedBeneficio?.id === beneficio.id"
+        (click)="selectBeneficio(beneficio)">
+        
+        <div class="beneficio-header">
+          <h3>{{ beneficio.nome }}</h3>
+          <span class="status-badge" [ngClass]="getStatusClass(beneficio.ativo)">
+            {{ getStatusText(beneficio.ativo) }}
+          </span>
+        </div>
+        
+        <div class="beneficio-body">
+          <p class="descricao">{{ beneficio.descricao }}</p>
+          <div class="valor">
+            <span class="label">Valor:</span>
+            <span class="amount">{{ formatCurrency(beneficio.valor) }}</span>
+          </div>
+          <div class="info">
+            <span class="id">ID: {{ beneficio.id }}</span>
+            <span *ngIf="beneficio.version !== undefined" class="version">
+              v{{ beneficio.version }}
+            </span>
+          </div>
+        </div>
+        
+        <div class="beneficio-actions">
+          <button 
+            mat-icon-button 
+            color="warn" 
+            (click)="deleteBeneficio(beneficio.id!)"
+            title="Deletar benefício">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
