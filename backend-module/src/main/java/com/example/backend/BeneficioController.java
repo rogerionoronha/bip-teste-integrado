@@ -18,6 +18,29 @@ public class BeneficioController {
     @Autowired
     private BeneficioService beneficioService;
 
+    /**
+     * Endpoint de status para verificar conectividade com o módulo EJB
+     */
+    @GetMapping("/status")
+    public ResponseEntity<Object> status() {
+        try {
+            boolean ejbAvailable = beneficioService.isEjbModuleAvailable();
+            return ResponseEntity.ok()
+                .body(new StatusResponse(
+                    "bip-teste-integrado-backend-module",
+                    ejbAvailable ? "ONLINE" : "OFFLINE",
+                    ejbAvailable ? "Módulo EJB disponível" : "Módulo EJB não disponível"
+                ));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(new StatusResponse(
+                    "bip-teste-integrado-backend-module",
+                    "ERROR",
+                    "Erro ao verificar status: " + e.getMessage()
+                ));
+        }
+    }
+
     @GetMapping
     public ResponseEntity<List<Beneficio>> list() {
         try {
@@ -87,6 +110,45 @@ public class BeneficioController {
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                                .body("Erro interno do servidor");
+        }
+    }
+
+    /**
+     * Classe para resposta de status
+     */
+    public static class StatusResponse {
+        private String component;
+        private String status;
+        private String message;
+
+        public StatusResponse(String component, String status, String message) {
+            this.component = component;
+            this.status = status;
+            this.message = message;
+        }
+
+        public String getComponent() {
+            return component;
+        }
+
+        public void setComponent(String component) {
+            this.component = component;
+        }
+
+        public String getStatus() {
+            return status;
+        }
+
+        public void setStatus(String status) {
+            this.status = status;
+        }
+
+        public String getMessage() {
+            return message;
+        }
+
+        public void setMessage(String message) {
+            this.message = message;
         }
     }
 }
